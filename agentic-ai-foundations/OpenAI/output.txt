@@ -1,0 +1,578 @@
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 04_first_agent.py 
+--- Question 1 ---
+Hello! I'd be happy to help you with that. 🇺🇸
+
+The first president of the United States was **George Washington**.
+
+He was a pivotal figure who led the Continental Army during the Revolutionary War, and his presidency established many of the crucial precedents and norms that defined the American system of government.
+
+**💡 Fun Fact:** George Washington was so respected for his military victories and his commitment to civic virtue that when he stepped down after two terms, it set a vital precedent for the peaceful transfer of power in the U.S. government!
+
+--- Question 2 ---
+Hello! I'd be delighted to help you understand this monumental period of history. World War I was not caused by a single event; rather, it was the result of a complex, simmering mixture of long-term tensions that finally boiled over.
+
+Here is a clear overview of the causes:
+
+### 🌍 The Long-Term Causes (The "Tinder")
+
+Historians often use an acronym (M.A.I.N.) to summarize the four major underlying causes:
+
+*   **Militarism:** The massive build-up of armies and navies across Europe. Nations were constantly racing to build bigger, better weapons, creating a pervasive atmosphere where war was seen as a necessary and glorious tool of national policy.
+*   **Alliances:** Europe was divided into two rigid, opposing camps: the **Triple Entente** (France, Britain, and Russia) and the **Triple Alliance** (Germany, Austria-Hungary, and Italy). These treaties meant that a conflict between two nations would automatically drag their allies into the war.
+*   **Imperialism:** Great powers competed fiercely to acquire colonies, resources, and markets around the globe. This economic competition often led to friction and rivalry between powers like Britain and Germany.
+*   **Nationalism:** Intense pride in one's own culture and nation became a volatile force. Many groups, especially in the Balkans (Southeast Europe), wanted independence from large empires (like the Austro-Hungarian Empire), leading to intense ethnic and political instability.
+
+### 💥 The Immediate Cause (The "Spark")
+
+The fuse was lit on **June 28, 1914**, when Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in Sarajevo by a Serbian nationalist.
+
+Austria-Hungary, furious and backed by Germany, demanded severe action against Serbia. The complex web of alliances then kicked in: when Austria-Hungary declared war on Serbia, Russia rallied to Serbia's side, which brought in Germany, which brought in France, and so on, plunging the continent into a massive war in just a few short weeks.
+
+***
+
+**💡 Fun Fact:** Before the war, the naval race between Great Britain and Germany was incredibly intense. Germany was trying to build a massive fleet of powerful battleships (the Dreadnoughts) to challenge Britain's long-held naval dominance, which was a major source of international tension!
+
+✅ You just built and ran your first agents!
+   Check your traces at: https://platform.openai.com → Dashboard → Traces
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 05_function_tools.py 
+Traceback (most recent call last):
+  File "/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI/05_function_tools.py", line 46, in <module>
+    @function_tool
+     ^^^^^^^^^^^^^
+NameError: name 'function_tool' is not defined
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 05_function_tools.py 
+=== Available Tools ===
+  • add: Add two numbers together. Use for addition operations.
+  • multiply: Multiply two numbers together. Use for multiplication operations.
+  • divide: Divide the first number by the second. Returns error if dividing by zero.
+  • square_root: Calculate the square root of a number.
+
+🧑 User: What is 42 + 58?
+--------------------------------------------------
+🤖 Agent answer: 42 + 58 = 100
+   (answered by: Math Assistant)
+==================================================
+
+🧑 User: What is 15 multiplied by 8, then divided by 3?
+--------------------------------------------------
+🤖 Agent answer: Here is the step-by-step calculation:
+
+1.  **Multiply 15 by 8:**
+    $15 \times 8 = 120$
+
+2.  **Divide the result by 3:**
+    $120 \div 3 = 40$
+
+The answer is **40**.
+   (answered by: Math Assistant)
+==================================================
+
+🧑 User: I have a rectangle with width 12 and height 7. What is its area, and what is the square root of that area?
+--------------------------------------------------
+🤖 Agent answer: The area of the rectangle is calculated by multiplying the width by the height.
+
+**Step 1: Calculate the Area**
+Area = Width $\times$ Height
+Area = $12 \times 7$
+Area = $84$
+
+**Step 2: Calculate the Square Root of the Area**
+Now, we find the square root of 84.
+Square Root of $84 \approx 9.165$
+
+**Answer:**
+The area of the rectangle is **84** square units. The square root of that area is approximately **9.17** (rounded to two decimal places).
+   (answered by: Math Assistant)
+==================================================
+
+🧑 User: What is 100 divided by 0?
+--------------------------------------------------
+🤖 Agent answer: Division by zero is **undefined**.
+
+In mathematics, division by zero is not possible because there is no number that, when multiplied by zero, results in 100.
+
+If we tried to use the `divide` tool, it correctly returned:
+
+**Error: Cannot divide by zero**
+   (answered by: Math Assistant)
+==================================================
+
+✅ Agent demo complete!
+   View your traces at: https://platform.openai.com → Dashboard → Traces
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 06_multi_agent_handoffs.py 
+Question: What is 15% of 240?
+Answer: That is a great question! Calculating percentages is one of the most useful math skills in real life.
+
+I will show you two ways to solve this problem. The first way uses the standard mathematical rule (decimals), and the second way is a "mental math" shortcut that many people find easier to grasp!
+
+---
+
+### 🧠 Quick Lesson: What is a Percentage?
+
+The word **percent** means "out of one hundred." When you see $15\%$, you are really seeing the fraction $\frac{15}{100}$.
+
+When we want to find a percentage of a number, we are simply figuring out a *part* of the whole.
+
+---
+
+### 🛠️ Method 1: Using Decimals (The Standard Way)
+
+This is the formal way to solve percentage problems.
+
+#### **Step 1: Convert the Percentage to a Decimal**
+To use a percentage in a calculation, you must first convert it to a decimal. You do this by dividing the percentage by 100 (or just moving the decimal point two places to the left).
+
+$$15\% \rightarrow 15 \div 100 = 0.15$$
+
+#### **Step 2: Multiply the Decimal by the Number**
+Now that we have the percentage as a decimal (0.15), we multiply it by the original number (240).
+
+$$\text{Decimal} \times \text{Whole Number} = \text{Part}$$
+$$0.15 \times 240 = ?$$
+
+#### **Step 3: Calculate the Result**
+Let’s multiply $0.15 \times 240$.
+
+$$\begin{array}{c} 240 \\ \times \quad 0.15 \\ \hline 1200 \quad (5 \times 240) \\ + \ 2400 \quad (10 \times 240) \\ \hline 36.00 \end{array}$$
+
+*(Remember: Since 0.15 has two decimal places, your final answer must also have two decimal places.)*
+
+---
+
+### 💡 Method 2: Breaking It Down (The Mental Math Shortcut)
+
+Sometimes, percentages are easy to break down into smaller, friendlier chunks. Since $15\%$ is the same as $10\% + 5\%$, we can solve it in two quick steps.
+
+#### **Step 1: Find 10% of 240**
+To find $10\%$ of any number, you simply move the decimal point one place to the left.
+
+$$10\% \text{ of } 240 \rightarrow 24.0$$
+
+#### **Step 2: Find 5% of 240**
+$5\%$ is exactly half of $10\%$. So, we take half of the number we found in Step 1.
+
+$$\text{Half of } 24 \rightarrow 12$$
+
+#### **Step 3: Add the Results**
+Now we just add the two parts together:
+
+$$24 \text{ (from } 10\%) + 12 \text{ (from } 5\%) = 36$$
+
+---
+
+### ✅ Final Answer
+
+Both methods give us the same answer!
+
+**15% of 240 is 36.**
+Answered by: Math Tutor
+------------------------------------------------------------
+
+Question: Who built the Great Wall of China and why?
+Answer: This is one of the most fascinating, complicated, and frequently misunderstood questions in world history. The short answer is that **no single person built the Great Wall of China.**
+
+Instead, the Great Wall is not one single structure but a vast, interconnected system of walls, fortifications, watchtowers, barracks, and natural barriers built and rebuilt by numerous dynasties over more than 2,000 years.
+
+As your history tutor, let me break down who the key builders were, why the wall was necessary, and what the story truly is.
+
+***
+
+## 🧱 Who Built It? The Timeline of Labor
+
+To understand the "builder," you must understand the timeline.
+
+### 1. The Early Precursors (The Warring States Period – c. 7th Century BC)
+Before China was unified, various independent feudal states fought constantly. These early states began building defensive walls against their neighbors. These walls were localized fortifications, not the Great Wall as we know it, but they were the seeds of the idea.
+
+### 2. The Unifier (Qin Shi Huangdi – The First Emperor)
+The first major, cohesive effort to connect these walls came with **Qin Shi Huangdi** (the first Emperor of Qin, ruling 221–210 BC).
+
+*   **His Goal:** When Qin Shi Huang conquered the warring states and unified China, he faced the existential threat of the powerful nomadic peoples to the north, particularly the Xiongnu.
+*   **The Action:** He ordered the consolidation and extension of the existing walls into a massive military defense system. This early wall was brutal, vast, and primarily designed to keep the "barbarians" out.
+
+### 3. The Great Stabilizers (The Han Dynasty – 206 BC – 220 AD)
+The Han Dynasty greatly expanded the wall system, especially westward into the Gobi Desert.
+
+*   **Significance:** The Han needed to secure the Silk Road. Their wall served not just as a defense, but as a sophisticated military barrier protecting lucrative trade routes from nomadic raiding parties.
+
+### 4. The Final Masterpiece (The Ming Dynasty – 1368–1644 AD)
+The magnificent, durable, and well-preserved sections of the Great Wall that most tourists visit today (the white stone ramparts) were largely constructed during the Ming Dynasty.
+
+*   **Why the Ming?** The Ming Dynasty was obsessed with defense, having previously been overthrown by Mongol forces (who lived north of the wall). They invested massive resources into building the sophisticated brick and stone fortifications we recognize today, creating a much more robust and permanent defense line.
+
+***
+
+## 🛡️ Why Was It Built? The Context of Conflict
+
+The reason for the Great Wall boils down to a continuous struggle for dominance between two fundamentally different cultures: the settled, agricultural Chinese civilization (the *Hua* people) and the fierce, nomadic, pastoral groups of the steppes (such as the Xiongnu, the Khitans, and later, the Mongols).
+
+Here is the context and motivation:
+
+### 1. Military Defense (The Primary Reason)
+The most immediate reason was **survival**. The nomadic groups were incredibly skilled horsemen and warriors who constantly raided Chinese farming communities and targeted vital trade routes. The wall was a colossal military barrier designed to prevent large-scale invasion and limit the ease with which raiders could enter the densely populated agricultural heartland.
+
+### 2. Political and Cultural Separation
+The wall was as much a **political boundary** as it was a military one. It represented the philosophical divide between the civilized, hierarchical world of the Emperor and the pastoral, mobile world of the steppe tribes.
+
+The wall literally symbolized the idea of "us" versus "them." It defined the edge of Chinese civilization (*Hua*) and the beginning of the wild, untamed northern territories.
+
+### 3. Control and Logistics (A Secondary Function)
+Beyond military defense, the wall served several logistical roles:
+
+*   **Border Patrol:** It allowed imperial garrisons to control the flow of people and monitor movements.
+*   **Trade Regulation:** It regulated the movement of goods (like those traded on the Silk Road) and allowed the state to control which groups crossed into Chinese territory.
+
+***
+
+## 📜 An Interesting Story: The Price of the Wall
+
+While we often talk about the wall's grandeur, we rarely talk about the immense human cost. This is perhaps the most sobering aspect of the Great Wall's history.
+
+The sheer scale of the undertaking meant that the wall was built using **forced labor**—soldiers, peasants, political prisoners, and convicts—often under the cruelest conditions imaginable. Estimates of the workforce vary wildly, but the human toll was staggering.
+
+In Chinese historical records, the construction of massive projects like this was often viewed as a brutal sacrifice required for the stability of the empire. The wall is not just a marvel of engineering; it is a profound symbol of imperial power and the immense sacrifice of the ordinary people who toiled under the unforgiving sun and freezing winters to build it.
+
+**In summary:**
+
+*   **Who:** Various dynasties, primarily the **Qin** and the **Ming**.
+*   **Why:** To defend settled Chinese civilization from the constant military and cultural pressure of nomadic groups from the north.
+*   **The Truth:** It is a multi-dynastic, thousands-of-years-long story of defense, division, and unimaginable labor.
+Answered by: History Tutor
+------------------------------------------------------------
+
+Question: How does photosynthesis work?
+Answer: That is one of the most fundamental and fascinating topics in all of biology! Photosynthesis is literally the engine that keeps almost all life on Earth going.
+
+Because it’s a complex process, we'll break it down like a recipe: first, we look at the **ingredients and the kitchen**, and then we go through the **two main cooking steps.**
+
+---
+
+## ☀️ The Big Picture: The Plant's Solar Factory
+
+In the simplest terms, **photosynthesis is the process plants use to convert light energy (from the sun) into stored chemical energy (food/sugar).**
+
+Think of a plant as a tiny, highly efficient **solar-powered food factory**. It doesn't run on electricity; it runs on sunlight, and its final product is sugar (glucose) that it uses to grow, and oxygen that we breathe.
+
+### 🌿 The Ingredients (Inputs)
+For this factory to run, the plant needs three main ingredients:
+
+1.  **Carbon Dioxide ($\text{CO}_2$):** This is a gas taken directly from the air through tiny pores on the leaves called **stomata**.
+2.  **Water ($\text{H}_2\text{O}$):** This is absorbed from the soil through the roots and transported up to the leaves.
+3.  **Light Energy:** This is the power source, usually from the sun.
+
+### 🏭 The Kitchen (The Machinery)
+Photosynthesis doesn't happen everywhere in the plant; it happens inside specialized compartments within the leaf cells called **chloroplasts**.
+
+*   **The Chef:** Inside the chloroplast are pigments called **chlorophyll**. Chlorophyll is the critical molecule—it is the **green substance** that acts like a solar panel, absorbing the energy from sunlight. (This is why plants look green!)
+
+---
+
+## 🔬 The Two-Step Cooking Process
+
+The magic of photosynthesis is divided into two distinct stages. The first stage captures the power, and the second stage builds the food using that power.
+
+### Stage 1: The Light-Dependent Reactions (The Energy Capture Phase)
+
+*   **Goal:** To capture sunlight and convert it into usable chemical energy.
+*   **Location:** The membranes inside the chloroplast.
+*   **What Happens:**
+    1.  **Absorption:** Chlorophyll absorbs photons (particles of light).
+    2.  **The Power-Up:** This absorbed energy is used to split the water molecules ($\text{H}_2\text{O}$).
+    3.  **The Payoff:** When the water is split, two critical things happen:
+        *   **Oxygen ($\text{O}_2$)** is released into the atmosphere (This is the byproduct that sustains us!).
+        *   **Energy Carriers** (like ATP and NADPH—think of these as rechargeable batteries) are created. These batteries hold the energy needed for the next step.
+
+> **💡 Real-World Example:** Imagine you are charging your phone. Stage 1 is the act of plugging it into the wall socket and capturing the electrical current (light energy) and storing it in the battery (energy carriers).
+
+### Stage 2: The Light-Independent Reactions (The Food Building Phase / Calvin Cycle)
+
+*   **Goal:** To take the captured energy and use it to build sugar.
+*   **Location:** Another part of the chloroplast (the stroma).
+*   **What Happens:**
+    1.  **Carbon Capture:** The plant takes the $\text{CO}_2$ from the air.
+    2.  **The Assembly:** The plant uses the stored energy ("batteries") from Stage 1 to power a complex biochemical cycle (known as the Calvin Cycle).
+    3.  **The Final Product:** The plant "fixes" the carbon from the $\text{CO}_2$ into a stable, high-energy sugar molecule: **Glucose ($\text{C}_6\text{H}_{12}\text{O}_6$)**.
+
+> **💡 Real-World Example:** After charging your phone (Stage 1), Stage 2 is the process of using that stored battery power to run an application or complete a task—in this case, building the food.
+
+---
+
+## 🌿 Summary of the Cycle
+
+| Component | Role | Input/Output |
+| :--- | :--- | :--- |
+| **Sunlight** | The Power Source | **Input** |
+| **Water ($\text{H}_2\text{O}$)** | The Chemical Source | **Input** |
+| **Carbon Dioxide ($\text{CO}_2$)** | The Carbon Source | **Input** |
+| **Chlorophyll** | The Energy Catcher | *Component* |
+| **Glucose ($\text{C}_6\text{H}_{12}\text{O}_6$)** | The Food/Fuel | **Output** |
+| **Oxygen ($\text{O}_2$)** | The Waste Product | **Output** |
+
+### The Simple Chemical Equation
+
+If we put it all together in a simplified chemical formula, it looks like this:
+
+$$\text{Carbon Dioxide} + \text{Water} + \text{Light Energy} \rightarrow \text{Glucose} + \text{Oxygen}$$
+
+$$\text{6CO}_2 + \text{6H}_2\text{O} + \text{Light} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + \text{6O}_2$$
+
+---
+
+## 🌎 Why Should We Care?
+
+Photosynthesis is not just a plant process; it is the basis of life on Earth!
+
+1.  **It Provides Food:** Every bite of food you eat—whether it's a carrot, a grain of rice, or meat from a plant-eating animal—started with energy created through photosynthesis. Plants are the primary producers in almost every food chain.
+2.  **It Cleans Our Air:** Photosynthesis is the main mechanism by which atmospheric carbon dioxide is removed from the air and is simultaneously replenished with oxygen. Without it, our atmosphere would quickly become toxic and energy-deprived.
+Answered by: Science Tutor
+------------------------------------------------------------
+
+Question: What is the quadratic formula?
+Answer: Hello! I'm happy to walk you through this. The quadratic formula is one of the most powerful tools in algebra, and once you understand how it works, it will feel like a superpower.
+
+Don't worry if the formula looks complicated at first. We will break it down step by step!
+
+---
+
+## 🧠 What is the Quadratic Formula?
+
+In short, the quadratic formula is a mathematical tool that lets you **find the solutions (the answers for $x$) to any quadratic equation.**
+
+### 1. The Problem (The Setup)
+
+A **quadratic equation** is simply any equation where the highest power of the variable (usually $x$) is 2.
+
+It must always be written in the standard form:
+
+$$\mathbf{ax^2 + bx + c = 0}$$
+
+*   $a$, $b$, and $c$ are just numbers (constants).
+*   The goal is to find the value(s) of $x$ that make the whole equation equal to zero.
+
+### 2. The Solution (The Formula)
+
+If factoring an equation seems too hard, the quadratic formula is your reliable backup plan. It works every single time!
+
+Here it is:
+
+$$\mathbf{x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}}$$
+
+### 3. Breaking Down the Formula (The Key)
+
+Let's look closely at the parts of that formula so they make sense:
+
+*   **$a$**: The number sitting in front of $x^2$.
+*   **$b$**: The number sitting in front of $x$.
+*   **$c$**: The plain constant number (the one without an $x$ attached).
+*   **$\pm$ (Plus or Minus)**: This symbol is very important! It means you will get **two possible answers** for $x$. You have to solve the formula twice: once using addition (+) and once using subtraction (-).
+*   **$\sqrt{b^2 - 4ac}$**: This part under the square root is called the **discriminant**. It tells us how many solutions we will have (two real answers, one real answer, or no real answers).
+
+---
+
+## 💡 Worked Example (Let's Practice!)
+
+Let's solve the equation:
+$$2x^2 + 5x - 3 = 0$$
+
+### Step 1: Identify $a, b,$ and $c$
+
+We match our equation ($2x^2 + 5x - 3 = 0$) to the standard form ($ax^2 + bx + c = 0$).
+
+*   $a = 2$
+*   $b = 5$
+*   $c = -3$ (Don't forget the negative sign!)
+
+### Step 2: Substitute the values into the formula
+
+Write out the formula, but instead of using $a, b, c$, plug in the numbers we found:
+
+$$x = \frac{-(5) \pm \sqrt{(5)^2 - 4(2)(-3)}}{2(2)}$$
+
+### Step 3: Simplify the math (Work inside the square root first!)
+
+We must simplify the part inside the square root, which is called the discriminant:
+
+*   $5^2 = 25$
+*   $4(2)(-3) = 24$ (Wait! The two negative signs cancel out, so the whole term is positive 24).
+*   $25 - (-24) = 25 + 24 = 49$
+
+Now, let's put that simplified number back into the formula:
+
+$$x = \frac{-5 \pm \sqrt{49}}{4}$$
+
+### Step 4: Find the Square Root
+
+The square root of 49 is 7.
+
+$$x = \frac{-5 \pm 7}{4}$$
+
+### Step 5: Find the two answers (Using the $\pm$)
+
+We split the formula into two separate problems: one for addition (+) and one for subtraction (-).
+
+**Solution 1 (Using +):**
+$$x_1 = \frac{-5 + 7}{4}$$
+$$x_1 = \frac{2}{4}$$
+$$\mathbf{x_1 = \frac{1}{2}}$$
+
+**Solution 2 (Using -):**
+$$x_2 = \frac{-5 - 7}{4}$$
+$$x_2 = \frac{-12}{4}$$
+$$\mathbf{x_2 = -3}$$
+
+### ✅ Conclusion
+
+The solutions to the equation $2x^2 + 5x - 3 = 0$ are $\mathbf{x = 1/2}$ and $\mathbf{x = -3}$.
+
+***
+
+## 🌟 Quick Summary Checklist
+
+| Concept | What it means | Action |
+| :--- | :--- | :--- |
+| **Goal** | Find the missing value(s) of $x$. | Use the formula. |
+| **Setup** | Standard form is $ax^2 + bx + c = 0$. | Identify $a, b, c$ first! |
+| **Process** | Substitute and simplify carefully. | **Always** calculate the discriminant ($b^2 - 4ac$) first. |
+| **Final Step** | The $\pm$ sign means two answers. | Solve once with $+$ and once with $-$. |
+
+Do you want to try another example on your own, or would you like me to explain any part of the formula more deeply?
+Answered by: Math Tutor
+------------------------------------------------------------
+
+✅ Multi-agent handoff system working!
+
+KEY CONCEPTS:
+  - handoff_description tells the triage agent when to delegate
+  - handoffs=[...] lists all agents that can receive handoffs
+  - result.last_agent.name shows which agent actually answered
+  - The specialist takes over the full conversation
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 07_guardrails.py 
+--- Test 1: Science question (should work) ---
+✅ Answer: This is one of the biggest and most profound questions in all of science! Gravity is not just one thing; it's a concept that evolved over hundreds of years, moving from a simple idea of a "pull" to a deep understanding of the fundamental nature of the universe itself.
+
+As an expert tutor, I will explain both the classic way we think about gravity (Newton) and the modern, accurate way (Einstein).
+
+---
+
+## 🍎 Part 1: The Simple View (Newton's Gravity)
+
+For most of history, and for everyday life, we use Isaac Newton’s explanation. It is incredibly effective and accurate for describing objects on Earth.
+
+**Newton’s idea is simple:**
+
+> Gravity is a **force** of attraction between any two objects that have mass. The more massive the objects are, and the closer they are, the stronger the gravitational pull.
+
+### 🔬 How it Works (Newtonian Physics)
+
+Imagine the Earth and you. Newton said that because both of you have mass, the Earth is exerting a constant, invisible *pull* on you, and you are exerting an equal and opposite pull on the Earth.
+
+*   **Why do we fall?** The massive Earth is pulling you toward its center.
+*   **Why do planets orbit?** The Sun is constantly pulling the planets toward it, and the planets are constantly "falling" around the Sun in a balanced curve.
+
+**Real-World Example:** If you drop a tennis ball and a bowling ball, they both fall at the same rate (ignoring air resistance). This shows that gravity's strength doesn't depend on the object's size, only its mass.
+
+***
+
+## 🌌 Part 2: The Modern View (Einstein's Gravity)
+
+While Newton's rules work perfectly for tossing a baseball, they break down when we look at things moving very fast or objects that are incredibly massive (like black holes). This is where Albert Einstein stepped in with his **Theory of General Relativity** (1915), and it changed everything.
+
+Einstein said, "Wait a minute. Gravity isn't a mysterious 'pull' or 'force' at all. It's something else entirely."
+
+### 🌊 The Concept: Spacetime
+
+To understand Einstein, you first have to understand **spacetime**.
+
+Einstein realized that space and time are not separate things; they are woven together into a single, flexible, four-dimensional fabric called **spacetime**. Think of it like a massive, stretchy sheet or a trampoline covering the entire universe.
+
+### 🪐 Gravity as a Curve (The Trampoline Analogy)
+
+This is the most critical concept: **Mass tells spacetime how to curve, and the curvature tells mass how to move.**
+
+1.  **Place a Bowling Ball on the Trampoline:** If you put a very massive object (like a star or a planet) onto that stretchy "spacetime" sheet, it creates a deep **dip** or curvature.
+2.  **Roll a Marble Nearby:** Now, if you roll a smaller object (like a planet) near that dip, the marble doesn't get *pulled* by the bowling ball. Instead, it rolls *into the curve* created by the bowling ball.
+3.  **The Illusion of Force:** To us, watching the marble roll into the curve, it looks exactly like the bowling ball is pulling it. But the marble isn't being pulled; it is simply following the easiest path available to it—the path that has been curved by the mass!
+
+**Gravity, according to Einstein, is literally the geometry of the universe.** It is the curvature of spacetime caused by mass and energy.
+
+### 🔭 Why This Matters (The Real-World Proof)
+
+Einstein's theory explains phenomena that Newton could not:
+
+*   **Bending Light:** Since gravity is the curvature of spacetime, even massless objects (like light from a distant star) must follow that curve. Astronomers have observed distant light bending when it passes near a massive galaxy—this is proof that spacetime itself is bending!
+*   **GPS Accuracy:** The GPS satellites orbit high above Earth. Because they are experiencing slightly weaker gravity (and time passes differently for them due to that gravitational field), their clocks run at a different rate than clocks on Earth. Engineers must use Einstein's equations to correct for this tiny difference, or your GPS would be off by several miles!
+
+***
+
+## 🏆 Summary: Newton vs. Einstein
+
+| Feature | Newton's View (Classical) | Einstein's View (Relativity) |
+| :--- | :--- | :--- |
+| **What is Gravity?** | A mysterious **force** that pulls objects toward each other. | The **curvature** (or warpage) of the fabric of **spacetime**. |
+| **How it Works** | Mass attracts mass. | Mass tells spacetime how to curve. |
+| **Best For** | Everyday movements (e.g., dropping an apple). | Extreme conditions (e.g., black holes, orbiting satellites). |
+| **The Big Idea** | It’s a **pull**. | It’s a **dent**. |
+
+--- Test 2: Math question (should be blocked) ---
+❌ Blocked! The guardrail prevented this off-topic question.
+   Error type: InputGuardrailTripwireTriggered
+
+--- Test 3: General chat (should be blocked) ---
+❌ Blocked! The guardrail prevented this off-topic request.
+
+KEY CONCEPTS:
+  - Guardrails use a small 'checker' agent to validate input
+  - If the check fails, tripwire_triggered=True stops the main agent
+  - Use a fast, cheap model (gpt-4.1-mini) for guardrail checks
+  - You can have multiple guardrails on the same agent
+(.venv) leonardo@tikuna:/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/OpenAI
+$ python3 08_customer_support.py 
+======================================================================
+  CUSTOMER SUPPORT AGENT SYSTEM — DEMO
+======================================================================
+
+🧑 Customer: Where is my order ORD-001?
+🤖 Order_Status_Agent: I see that your order, ORD-001 (Wireless Headphones), has been shipped! It is currently estimated to arrive on March 22.
+
+Let me know if you have any other questions!
+======================================================================
+
+🧑 Customer: I want a refund for order ORD-002. The book arrived damaged.
+🤖 Refund_Agent: I have successfully initiated the refund for Order ORD-002.
+
+Here are the details:
+*   **Item:** Python Programming Book
+*   **Reason:** Book arrived damaged
+*   **Refund Status:** The refund amount will be credited back to your original payment method within 5-7 business days.
+
+Please let me know if you have any other questions or need assistance with anything else!
+======================================================================
+
+🧑 Customer: What is Amazon return policy?
+🚫 Blocked: This doesn't appear to be a support question.
+======================================================================
+
+🧑 Customer: Can you help me write a poem about cats?
+🚫 Blocked: This doesn't appear to be a support question.
+======================================================================
+
+
+🎉 Course Complete! You've built a full customer support agent system.
+
+WHAT THIS PROJECT USED:
+  ✓ Multiple agents with handoffs (triage → specialists)
+  ✓ Custom function tools (lookup_order, process_refund)
+  ✓ Input guardrails (support_only blocks off-topic)
+  ✓ Hosted tools (WebSearchTool for FAQs)
+  ✓ Structured output (SupportCheck for guardrail)
+
+NEXT STEPS:
+  → Add more specialist agents (billing, technical support)
+  → Connect to a real database instead of mock data
+  → Add output guardrails to check response quality
+  → View your traces at: platform.openai.com → Traces 

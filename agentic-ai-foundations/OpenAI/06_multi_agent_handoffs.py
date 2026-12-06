@@ -7,7 +7,17 @@ to the right expert. The triage agent decides who handles what.
 from dotenv import load_dotenv
 
 load_dotenv()
-from agents import Agent, Runner
+#from agents import Agent, Runner
+from openai import AsyncOpenAI
+from agents import Agent, Runner, OpenAIChatCompletionsModel, set_tracing_disabled
+
+set_tracing_disabled(True)  # Disable tracing for this example, so it doesn't clutter your dashboard
+
+client = AsyncOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",
+)
+
 
 # ──────────────────────────────────────────────
 # Step 1: Define specialist agents
@@ -21,6 +31,11 @@ math_agent = Agent(
     instructions="""You are an expert math tutor.
     Explain math step by step with worked examples.
     Use simple language that beginners can understand.""",
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 history_agent = Agent(
@@ -29,6 +44,11 @@ history_agent = Agent(
     instructions="""You are an expert history tutor.
     Answer history questions with key facts and context.
     Include interesting stories to make history come alive.""",
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 science_agent = Agent(
@@ -37,6 +57,11 @@ science_agent = Agent(
     instructions="""You are an expert science tutor.
     Explain scientific concepts with real-world examples.
     Break down complex topics into simple steps.""",
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 # ──────────────────────────────────────────────
@@ -54,6 +79,11 @@ triage_agent = Agent(
     - Science questions → Science Tutor
     If a question doesn't fit any category, do your best to answer it yourself.""",
     handoffs=[math_agent, history_agent, science_agent],
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 # ──────────────────────────────────────────────

@@ -23,7 +23,18 @@ load_dotenv()
 # STEP 1: Import the SDK
 # ─────────────────────────────────────────────
 
-from agents import Agent, Runner, function_tool
+#from agents import Agent, Runner, function_tool
+from openai import AsyncOpenAI
+from agents import Agent, Runner, function_tool, OpenAIChatCompletionsModel, set_tracing_disabled
+
+set_tracing_disabled(True)  # Disable tracing for this example, so it doesn't clutter your dashboard
+
+client = AsyncOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",
+)
+
+
 
 # ─────────────────────────────────────────────
 # STEP 2: Define Your Tools
@@ -76,6 +87,11 @@ agent = Agent(
     Use the provided tools to perform calculations.
     Show your work step by step so the user can follow along.""",
     tools=tools,
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 # ─────────────────────────────────────────────

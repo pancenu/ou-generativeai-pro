@@ -16,7 +16,13 @@ load_dotenv()
 from openai import OpenAI
 
 # Create a client — it reads OPENAI_API_KEY from your environment automatically
-client = OpenAI()
+# client = OpenAI()
+client = OpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",  # llama.cpp don't need to validate the key, but the client requires one
+)
+# llama.cpp doesn't use model names like "gpt-4.1" or "gpt-5.5", 
+# but the client requires one, so we just use a placeholder. 
 
 # ──────────────────────────────────────────────
 # The simplest Responses API call

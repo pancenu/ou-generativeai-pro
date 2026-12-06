@@ -4,7 +4,6 @@ Module 07: Guardrails — Keeping Your Agents Safe
 Guardrails validate input and output to prevent your agent
 from going off-topic or producing unsafe responses.
 """
-
 import asyncio
 from agents import (
     Agent,
@@ -12,8 +11,24 @@ from agents import (
     InputGuardrail,
     GuardrailFunctionOutput,
     input_guardrail,
+    OpenAIChatCompletionsModel, # added for local
+    set_tracing_disabled, # added for local
 )
 from pydantic import BaseModel
+from openai import AsyncOpenAI # added for local
+
+# ──────────────────────────────────────────────
+# Step 0: Setup Client (for local model)
+# ──────────────────────────────────────────────
+
+
+set_tracing_disabled(True)  # tracing disabled, local models don't support tracing yet
+
+#for local models
+client = AsyncOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",
+)
 
 
 # ──────────────────────────────────────────────
@@ -39,7 +54,12 @@ topic_checker = Agent(
     Return is_on_topic=False for everything else (math, history, 
     general chat, off-topic requests, etc.).""",
     output_type=TopicCheck,
-    model="gpt-4.1-mini",  # Use a fast, cheap model for guardrails!
+    # model="gpt-4.1-mini",  # Use a fast, cheap model for guardrails!
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 
@@ -66,6 +86,11 @@ science_agent = Agent(
     instructions="""You are an expert science tutor.
     Explain scientific concepts clearly with real-world examples.""",
     input_guardrails=[science_only_guardrail],  # <-- Attach guardrail!
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 

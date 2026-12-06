@@ -27,9 +27,22 @@ from agents import (
     InputGuardrail,
     GuardrailFunctionOutput,
     input_guardrail,
-    WebSearchTool,
+    WebSearchTool, 
+    OpenAIChatCompletionsModel, # added for local
+    set_tracing_disabled, # added for local
 )
 
+# ══════════════════════════════════════════════
+# PART 0: Setup Client (for local model)
+# ══════════════════════════════════════════════
+from openai import AsyncOpenAI
+
+set_tracing_disabled(True)  # local models don't support tracing yet, so we disable it 
+
+client = AsyncOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",
+)
 
 # ══════════════════════════════════════════════
 # PART 1: Define Custom Tools
@@ -89,7 +102,12 @@ guardrail_checker = Agent(
     Invalid topics: personal advice, jokes, coding help, unrelated conversations.
     Return is_support_question=True ONLY for customer support topics.""",
     output_type=SupportCheck,
-    model="gpt-5.5",
+    # model="gpt-5.5",
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 
@@ -116,6 +134,11 @@ order_agent = Agent(
     If the customer doesn't provide an order ID, ask for it.
     Be friendly and professional.""",
     tools=[lookup_order],
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 refund_agent = Agent(
@@ -125,7 +148,12 @@ refund_agent = Agent(
     Use the process_refund tool to initiate refunds.
     Always ask for the order ID and reason before processing.
     Be empathetic and helpful.""",
-    tools=[process_refund],
+    tools=[process_refund],    
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 faq_agent = Agent(
@@ -136,6 +164,11 @@ faq_agent = Agent(
     Common topics: shipping policies, return windows, product details.
     Be helpful and concise.""",
     tools=[WebSearchTool()],
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 
@@ -156,6 +189,11 @@ triage_agent = Agent(
     Be warm, professional, and route quickly.""",
     handoffs=[order_agent, refund_agent, faq_agent],
     input_guardrails=[support_only],  # Block off-topic questions!
+    # with local models, you can use OpenAIChatCompletionsModel to wrap the client
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ),
 )
 
 

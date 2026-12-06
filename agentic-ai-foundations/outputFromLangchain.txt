@@ -1,0 +1,145 @@
+(.venv) leonardo@tikuna:~/oracle/src/ou-generativeai-pro/agentic-ai-foundations/LangChain
+$ ls -al
+total 28
+drwxrwxr-x 2 leonardo leonardo 4096 Dec  1 20:41 .
+drwxrwxr-x 7 leonardo leonardo 4096 Dec  1 20:41 ..
+-rw-rw-r-- 1 leonardo leonardo 9354 Dec  3 09:33 core_building_blocks.py
+-rw-rw-r-- 1 leonardo leonardo 6218 Dec  3 10:05 first_agent.py
+(.venv) leonardo@tikuna:~/oracle/src/ou-generativeai-pro/agentic-ai-foundations/LangChain
+$ python3 core_building_blocks.py 
+OPENAI_API_KEY found: False
+=== Model Response ===
+LangChain is a powerful framework that helps developers build sophisticated applications by chaining Large Language Models together with external data sources, computation tools, and memory.
+
+=== Formatted Prompt ===
+Explain AI agents to a complete beginner in 2-3 sentences.
+
+=== Chat Messages ===
+  [system]: You are a helpful coding tutor. Keep answers short and clear....
+  [human]: Explain list comprehension with a simple Python example....
+
+=== Chain Output ===
+A `for` loop is used to iterate over a sequence (like a list, tuple, string, or range). It lets you execute a block of code once for every item in that sequence.
+
+### Example: Iterating through a list
+
+This example prints every name in a list.
+
+```python
+names = ["Alice", "Bob", "Charlie"]
+
+# The loop assigns each item in 'names' to the variable 'name' 
+# and executes the print statement for each item.
+for name in names:
+    print(f"Hello, {name}!")
+```
+
+**Output:**
+
+```
+Hello, Alice!
+Hello, Bob!
+Hello, Charlie!
+```
+
+### Key takeaway:
+
+The structure `for item in sequence:` simply means: "For every `item` found in the `sequence`, do the following."
+
+/media/shared/projects/oracle/src/ou-generativeai-pro/agentic-ai-foundations/LangChain/core_building_blocks.py:133: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+  memory = InMemoryChatMessageHistory()
+=== Memory Contents ===
+  [human]: My name is Alex and I'm learning LangChain...
+  [ai]: Nice to meet you, Alex! LangChain is a great choice....
+  [human]: What tools should I learn first?...
+  [ai]: Start with PromptTemplates and simple chains, then move to tools and agents....
+
+=== Memory-Aware Response ===
+Your name is Alex! I'm here to help you on your journey learning LangChain. 😊
+
+✅ All core concepts demonstrated! Next: first_agent.py
+(.venv) leonardo@tikuna:~/oracle/src/ou-generativeai-pro/agentic-ai-foundations/LangChain
+$ python3 first_agent.py 
+=== Available Tools ===
+  • add: Add two numbers together.
+The agent will use this when it detects an addition problem.
+  • multiply: Multiply two numbers together.
+Used for multiplication tasks.
+  • divide: Divide the first number by the second.
+Includes error handling for division by zero.
+  • square_root: Calculate the square root of a number.
+Includes error handling for negative inputs.
+
+
+🧑 User: What is 42 + 58?
+------------------------------------------------------------
+🔎 Clean Agent Execution Trace
+------------------------------------------------------------
+1. User asked:
+   What is 42 + 58?
+2. Agent decision:
+   I need to use the tool: add
+   Tool input: {'a': 42, 'b': 58}
+3. Tool observation:
+   Tool returned: 100.0
+4. Final answer:
+   100
+============================================================
+
+🧑 User: What is 15 multiplied by 8, then divided by 3?
+------------------------------------------------------------
+🔎 Clean Agent Execution Trace
+------------------------------------------------------------
+1. User asked:
+   What is 15 multiplied by 8, then divided by 3?
+2. Agent decision:
+   I need to use the tool: multiply
+   Tool input: {'a': 15, 'b': 8}
+3. Tool observation:
+   Tool returned: 120.0
+4. Agent decision:
+   I need to use the tool: divide
+   Tool input: {'a': 120, 'b': 3}
+5. Tool observation:
+   Tool returned: 40.0
+6. Final answer:
+   40
+============================================================
+
+🧑 User: I have a rectangle with width 12 and height 7. What is its area, and what is the square root of that area?
+------------------------------------------------------------
+🔎 Clean Agent Execution Trace
+------------------------------------------------------------
+1. User asked:
+   I have a rectangle with width 12 and height 7. What is its area, and what is the square root of that area?
+2. Agent decision:
+   I need to use the tool: multiply
+   Tool input: {'a': 12, 'b': 7}
+3. Tool observation:
+   Tool returned: 84.0
+4. Agent decision:
+   I need to use the tool: square_root
+   Tool input: {'number': 84}
+5. Tool observation:
+   Tool returned: 9.16515138991168
+6. Final answer:
+   The area of the rectangle is 84. The square root of that area is approximately 9.17.
+============================================================
+
+🧑 User: What is 100 divided by 0?
+------------------------------------------------------------
+🔎 Clean Agent Execution Trace
+------------------------------------------------------------
+1. User asked:
+   What is 100 divided by 0?
+2. Agent decision:
+   I need to use the tool: divide
+   Tool input: {'a': 100, 'b': 0}
+3. Tool observation:
+   Tool returned: Error: Cannot divide by zero
+4. Final answer:
+   Division by zero is undefined in mathematics.
+============================================================
+✅ Agent demo complete! Next: try 03_search_agent.py
+(.venv) leonardo@tikuna:~/oracle/src/ou-generativeai-pro/agentic-ai-foundations/LangChain
+$ 

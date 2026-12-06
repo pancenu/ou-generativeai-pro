@@ -39,8 +39,13 @@ load_dotenv()  # Loads variables like OPENAI_API_KEY into environment
 from langchain.chat_models import init_chat_model
 
 # "gpt-5.5" is the latest model
-model = init_chat_model("openai:gpt-5.5")
-
+# model = init_chat_model("openai:gpt-5.5")
+model = init_chat_model(
+    model="modelo-local", # llama.cpp ignore this name if only one model is loaded
+    model_provider="openai",
+    base_url="http://localhost:8090/v1", # 8080 Default port llama-server
+    api_key="sk-no-key-required"
+)
 
 # -------------------------------------------------------
 # STEP 2: Define Your Tools (the "hands")

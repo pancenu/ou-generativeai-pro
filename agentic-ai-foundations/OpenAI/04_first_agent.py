@@ -9,10 +9,24 @@ Before running:
   export OPENAI_API_KEY="sk-..."
 """
 from dotenv import load_dotenv
-
+agent = Agent(
+    name="Math Assistant",
+    instructions="""You are a helpful math assistant.
+    Use the provided tools to perform calculations.
+    Show your work step by step so the user can follow along.""",
+    tools=tools,
+)
 load_dotenv()
+from openai import AsyncOpenAI
+from agents import Agent, Runner, OpenAIChatCompletionsModel, set_tracing_disabled
 
-from agents import Agent, Runner
+set_tracing_disabled(True)  # Disable tracing for this example, so it doesn't clutter your dashboard
+
+
+client = AsyncOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",
+)
 
 # ──────────────────────────────────────────────
 # Step 1: Define an Agent
@@ -26,7 +40,11 @@ agent = Agent(
     instructions="""You are a friendly history tutor. 
     You answer history questions clearly and concisely.
     Always include an interesting fun fact in your answers.""",
-    model="gpt-5.5",  
+    # model="gpt-5.5",
+    model=OpenAIChatCompletionsModel(
+        model="local-model",
+        openai_client=client,
+    ), 
 )
 
 # ──────────────────────────────────────────────

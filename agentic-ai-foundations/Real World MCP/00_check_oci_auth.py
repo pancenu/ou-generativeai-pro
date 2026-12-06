@@ -96,25 +96,44 @@ def show_config_summary() -> dict:
         key_path = Path(config["key_file"]).expanduser()
         print(f"Key file    : {key_path}")
         print(f"Key exists  : {key_path.exists()}")
+        has_pass = bool(config.get("pass_phrase"))
+        print(f"Pass phrase : {'configured in config file' if has_pass else 'not set'}")
+        if key_path_is_encrypted(config["key_file"]) and not has_pass:
+            print("WARNING     : the private key is encrypted but no pass_phrase is configured in the config.")
     print()
     return config
 
+def key_path_is_encrypted(key_file: str) -> bool:
+    """ key  PEM is encrypted reading its header."""
+    try:
+        content = Path(key_file).expanduser().read_text()
+    except Exception:
+        return False
+    return "ENCRYPTED" in content or "Proc-Type: 4,ENCRYPTED" in content
 
 def build_signer(config: dict):
     """Build the right kind of signer for whichever auth type the
     config uses. The OCI SDK can usually figure this out from the
     config alone, but doing it explicitly here makes the diagnostic
     output clearer."""
+    
+    pass_phrase = config.get("pass_phrase")  # None if is not defined
+    key_file = str(Path(config["key_file"]).expanduser())
+
+    private_key = oci.signer.load_private_key_from_file(key_file, pass_phrase)
+
     if config.get("security_token_file"):
         token_path = Path(config["security_token_file"]).expanduser()
         token = token_path.read_text().strip()
-        private_key = oci.signer.load_private_key_from_file(config["key_file"])
+        # private_key = oci.signer.load_private_key_from_file(config["key_file"])
+        # private_key = oci.signer.load_private_key_from_file(key_file, pass_phrase)
         return oci.auth.signers.SecurityTokenSigner(token, private_key)
     return oci.signer.Signer(
         tenancy=config["tenancy"],
         user=config["user"],
         fingerprint=config["fingerprint"],
         private_key_file_location=config["key_file"],
+        pass_phrase=pass_phrase,
     )
 
 

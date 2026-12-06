@@ -47,9 +47,15 @@ print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
 
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model("openai:gpt-5.5")
+# model = init_chat_model("openai:gpt-5.5")
 # model = init_chat_model("anthropic:claude-3-5-sonnet-latest")
 # model = init_chat_model("google_genai:gemini-2.0-flash")
+model = init_chat_model(
+    model="modelo-local", # llama.cpp ignore this name if only one model is loaded
+    model_provider="openai",
+    base_url="http://localhost:8090/v1", # 8080 Default port llama-server
+    api_key="sk-no-key-required"
+)
 
 # The simplest possible use: send text in, get an answer back.
 # .invoke() is the universal "run it" method across LangChain.

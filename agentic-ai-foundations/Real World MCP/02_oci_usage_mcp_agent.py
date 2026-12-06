@@ -97,8 +97,10 @@ env_path = script_dir / ".env"
 #print("Using .env from:", env_path)
 
 load_dotenv(dotenv_path=env_path)
+OCI_CLI_AUTH = os.environ.get("OCI_CLI_AUTH", "api_key")  # Ensure the environment variable is set
 
 print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
+print(OCI_CLI_AUTH)
 
 # ----------------------------------------------------------------------
 # OCI config helper.
@@ -295,10 +297,19 @@ async def main() -> None:
     # deterministic. The system prompt teaches the LLM the argument
     # contract and explicitly forbids it from rendering tables itself.
     # ------------------------------------------------------------------
-    llm = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+    
+    # llm = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
 
+    llm = ChatOpenAI(
+    base_url="http://localhost:8090/v1",
+    api_key="sk-no-key-required",  
+    model="local-model",  
+    temperature=0.0,  
+    parallel_tool_calls=False,
+)
+    
     agent = create_agent(
-        model=llm,
+        model=llm,    
         tools=tools,
         system_prompt=(
             "You are an Oracle Cloud Infrastructure (OCI) cost-and-usage "

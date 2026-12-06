@@ -57,8 +57,13 @@ from langchain_openai import ChatOpenAI
 
 # To this:
 #model = init_chat_model("openai:gpt-4o-mini").bind(parallel_tool_calls=False)
-model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
-
+#model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+model = init_chat_model(
+    model="modelo-local", # llama.cpp ignore this name if only one model is loaded
+    model_provider="openai",
+    base_url="http://localhost:8090/v1", # 8080 Default port llama-server
+    api_key="sk-no-key-required"
+)
 
 # ─────────────────────────────────────────────
 # STEP 2: Define Your Tools
